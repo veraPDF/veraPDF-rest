@@ -30,6 +30,8 @@ RUN "$JAVA_HOME/bin/jlink" \
 # Now the final application image
 FROM alpine:3.24
 
+RUN apk upgrade --no-cache
+
 # Specify the veraPDF REST version if you want to (to be used in build automation), default is 1.31.1
 ARG VERAPDF_REST_VERSION
 ENV VERAPDF_REST_VERSION=${VERAPDF_REST_VERSION:-1.31.1}
