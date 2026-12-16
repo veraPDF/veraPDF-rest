@@ -3,6 +3,8 @@
  */
 package org.openpreservation.bytestreams;
 
+import java.util.Locale;
+
 
 /**
  * Straightforward immutable implementation of the {@link ByteStreamId} interface. 
@@ -12,13 +14,14 @@ package org.openpreservation.bytestreams;
 final class ByteStreamIdImpl implements ByteStreamId, Comparable<ByteStreamId> {
 	static final ByteStreamIdImpl UNIDENTIFIED_STREAM = new ByteStreamIdImpl();
 	static final ByteStreamIdImpl NULL_STREAM_ID = new ByteStreamIdImpl(
-			0L, ByteStreams.NULL_SHA1.toLowerCase());
+			0L, ByteStreams.NULL_SHA1.toLowerCase(Locale.ROOT));
 
 	private final String hexSHA1;
 	private final long length;
 
 	private ByteStreamIdImpl() {
-		this(ByteStreams.UNKNOWN_LENGTH, ByteStreams.NULL_SHA1.toLowerCase());
+		this(ByteStreams.UNKNOWN_LENGTH,
+				ByteStreams.NULL_SHA1.toLowerCase(Locale.ROOT));
 	}
 
 	private ByteStreamIdImpl(final long length, final String sha1) {
@@ -43,7 +46,7 @@ final class ByteStreamIdImpl implements ByteStreamId, Comparable<ByteStreamId> {
 		// case sensitivity ruining equals and hashCode. Upper and lower case
 		// hex digest strings
 		// are equivalent.
-		return new ByteStreamIdImpl(length, sha1.toLowerCase());
+		return new ByteStreamIdImpl(length, sha1.toLowerCase(Locale.ROOT));
 	}
 
 	/**
