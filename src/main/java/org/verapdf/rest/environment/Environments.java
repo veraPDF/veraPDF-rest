@@ -10,6 +10,7 @@ import java.net.UnknownHostException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  * Static utility class that gathers environment details for reporting.
@@ -267,27 +268,27 @@ public final class Environments {
      * @return true if OS is windows
      */
     public static boolean isWindows() {
-        return (OS_NAME.toLowerCase().indexOf("win") >= 0); //$NON-NLS-1$
+        return (OS_NAME.toLowerCase(Locale.ROOT).indexOf("win") >= 0); //$NON-NLS-1$
     }
 
     /**
      * @return true if OS is mac
      */
     public static boolean isMac() {
-        return (OS_NAME.toLowerCase().indexOf("mac") >= 0); //$NON-NLS-1$
+        return (OS_NAME.toLowerCase(Locale.ROOT).indexOf("mac") >= 0); //$NON-NLS-1$
     }
 
     /**
      * @return true if os is *nix
      */
     public static boolean isUnix() {
-        return (OS_NAME.toLowerCase().indexOf("nix") >= 0 || OS_NAME.indexOf("nux") >= 0); //$NON-NLS-1$ //$NON-NLS-2$
+        return (OS_NAME.toLowerCase(Locale.ROOT).indexOf("nix") >= 0 || OS_NAME.indexOf("nux") >= 0); //$NON-NLS-1$ //$NON-NLS-2$
     }
 
     /**
      * @return true if OS is solaris
      */
     public static boolean isSolaris() {
-        return (OS_NAME.toLowerCase().indexOf("sunos") >= 0); //$NON-NLS-1$
+        return (OS_NAME.toLowerCase(Locale.ROOT).indexOf("sunos") >= 0); //$NON-NLS-1$
     }
 }
